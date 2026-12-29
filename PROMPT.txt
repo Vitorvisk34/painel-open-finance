@@ -1,0 +1,45 @@
+Quero colocar no ar o meu painel de finanças pessoais. O projeto já está pronto e testado nesta pasta: ele lê minhas contas, cartões e investimentos pelo Open Finance (Pluggy), abre no computador e no celular com senha, e tem widgets para o iPhone.
+
+Leia o CLAUDE.md e o LEIA.md e me conduza do começo ao fim. Não reescreva o projeto: só coloque para funcionar.
+
+Como quero que você trabalhe:
+- Faça você tudo o que puder. Peça a mim só o que só eu posso fazer: entrar nas minhas contas, autorizar os bancos e digitar códigos e senhas.
+- Um passo por vez, em português simples, dizendo onde clicar. Espere meu "ok" antes do próximo.
+- Nunca me peça para colar Client Secret, senha ou código de banco nesta conversa, e não abra o arquivo .env. Eu digito isso direto nas janelas do próprio painel.
+
+Os passos:
+
+1. PREPARAR
+Confira se o Node.js está instalado, na versão 20 ou mais nova. Se não estiver, me mande para https://nodejs.org baixar a versão LTS. Depois de instalar, talvez eu precise fechar e abrir o Claude para ele enxergar o Node: me avise. Depois rode "node verificar.mjs": todos os testes precisam passar. Se algum falhar, pare e me explique.
+
+2. VER COM DADOS DE MENTIRA
+Rode "node servidor.mjs --demo" e me peça para abrir http://localhost:4878, só para eu conhecer. Quando eu disser "ok", encerre.
+
+3. CONECTAR OS BANCOS (eu faço, você orienta)
+a) Criar conta grátis em https://meu.pluggy.ai e confirmar o CPF.
+b) Na Carteira, conectar um banco por vez. A autorização é no aplicativo do próprio banco: devo marcar conta, cartão e investimentos. A primeira leitura leva de 10 a 30 minutos.
+c) Em "Acesso via API" (https://passport.pluggy.ai/acesso-api), deixar "Criar um time novo", marcar os bancos e clicar em "Criar acesso". O Client Secret só aparece uma vez: não posso fechar a página até o Configurar, no passo 4, dizer "Chaves certas e guardadas".
+d) Em "Conexões na API", esperar "Disponível na API" aparecer em cada banco. O itemId fica logo abaixo. O código que aparece na Carteira é outro e não serve.
+
+4. CONFIGURAR (eu digito)
+Me peça para abrir "1 Configurar" com dois cliques (no Mac, "node configurar.mjs" no Terminal) e colar os códigos. Primeiro ele confere as chaves e guarda; depois testa cada banco na hora. Se um banco ainda não estiver pronto, posso fechar e abrir de novo mais tarde. Se der erro, peço ajuda copiando só a mensagem.
+
+5. ABRIR E CONFERIR
+Me peça para abrir "2 Abrir painel" (no Mac, "node servidor.mjs" e http://localhost:4877). Ele busca os bancos sozinho na primeira vez; se der erro, eu clico em Atualizar. Me explique as duas visões, "Saiu da conta" e "Por compra", porque os totais são diferentes de propósito. Me ajude a conferir com o aplicativo do banco: o saldo de cada conta, o valor da próxima fatura e se um Pix entre contas minhas ficou fora dos gastos.
+
+6. PUBLICAR NO CELULAR (eu digito a senha)
+a) Criar conta grátis em https://vercel.com, plano Hobby.
+b) Abrir "3 Publicar no celular" (no Mac, "node publicar.mjs"), entrar no Vercel quando o navegador abrir e criar uma senha de pelo menos 10 letras. As mensagens do Vercel são em inglês: me ajude a entender. Se parar no meio, posso abrir de novo: ele continua de onde parou. Não publique por mim e não use outro projeto do Vercel.
+c) No iPhone, abrir no Safari o endereço que aparecer no fim, entrar, aceitar guardar a senha e tocar em Compartilhar, "Adicionar à Tela de Início".
+
+7. WIDGETS NO IPHONE
+a) Instalar o Scriptable, grátis na App Store, e abrir uma vez.
+b) No painel, no iPhone, descer até o fim da tela Resumo e tocar em "Copiar widgets".
+c) Tocar em "Abrir o Scriptable", colar no script novo e apertar o botão ▶. Aparece "Widgets instalados".
+d) Na tela do iPhone: segurar num espaço vazio, tocar em Editar e adicionar um widget, procurar Scriptable, escolher o tamanho GRANDE e adicionar. Ele aparece vazio, com "Choose a script". Segurar o widget, tocar em Editar Widget, tocar na palavra azul "Script", à direita na primeira linha, e escolher "Finanças" na lista. O teclado que abre é do campo Parameter: ignorar e deixar vazio. Ele mostra tudo num só.
+Se eu preferir separados: "Finanças Contas" e "Finanças Cartões" no pequeno; "Finanças Gastos" e "Finanças Assinaturas" no médio.
+No Android o painel funciona igual, mas não há widget.
+
+No fim, me diga em poucas linhas o que ficou funcionando, o que não deu para conferir e o que vence: o Client Secret dura 180 dias. Me avise também que não posso apagar esta pasta, porque ela guarda o vínculo com o meu site.
+
+Comece pelo passo 1.

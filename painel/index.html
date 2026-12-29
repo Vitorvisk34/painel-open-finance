@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Minhas finanças</title><link rel="icon" href="/icone.png"><link rel="apple-touch-icon" href="/icone.png"><link rel="manifest" href="/app.webmanifest" crossorigin="use-credentials">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Finanças"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0f1f3d">
+<link rel="stylesheet" href="/painel.css"></head>
+<body>
+<section id="trava" hidden><form id="entrar" method="post" action="/api/entrar"><img src="/simbolo.svg" alt="" width="52" height="52"><h1>Minhas finanças</h1>
+<input type="text" id="usuario" name="username" value="painel" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Usuário">
+<input type="password" id="senha" name="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required><button type="submit">Entrar</button><p id="erroSenha" role="alert"></p></form></section>
+<div id="app" hidden>
+<header class="topo"><div class="faixa"><img src="/simbolo.svg" alt="" width="30" height="30"><div class="marca"><h1>Minhas finanças</h1><p id="sub"></p></div><button id="sync">Atualizar</button></div></header>
+<nav id="abas" aria-label="Seções"></nav>
+<main><div id="avisos" role="status"></div>
+<div id="conteudo" hidden>
+<div id="barraMes" class="barraMes"><div class="mesNav"><button id="mesAntes" aria-label="Mês anterior">‹</button><select id="mes" aria-label="Mês"></select><button id="mesDepois" aria-label="Próximo mês">›</button></div>
+<div id="visoes" class="seg" role="group" aria-label="Como contar os gastos"></div><p id="explica" class="sec"></p></div>
+<div id="tela"></div>
+</div></main>
+</div>
+<div id="dica" role="status" hidden></div><script type="module" src="/painel.js"></script></body></html>

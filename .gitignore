@@ -1,0 +1,3 @@
+# credenciais e dados bancários reais: nunca vão para o git
+.env
+dados/
